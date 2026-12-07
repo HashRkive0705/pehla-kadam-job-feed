@@ -7,4 +7,4 @@
 - Duplicate matching can merge distinct openings with the same company, title and city.
 - The feed expects the bundled schema and ISO dates. Experience parsing covers its simple year-based phrases.
 - Pehla Kadam is an optional local frontend demo. The official submission remains the backend track.
-- The Docker build serves the optional React demo and the API from one origin.
+- Docker and Vercel serve the optional React demo and the API from one origin.

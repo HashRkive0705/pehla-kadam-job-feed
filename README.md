@@ -87,3 +87,20 @@ Use an unused port if another local server is running. The same-origin build is 
 4. Select **Deploy Web Service**. Once Render reports a live deploy, open the assigned URL and check `/`, `/jobs`, `/jobs?city=Pune&q=analyst`, `/docs`, and `/openapi.json`.
 
 Render Free may take time to wake after inactivity. [Render Docker guide](https://render.com/docs/docker) · [Render Free limits](https://render.com/docs/free)
+
+## Deploy on Vercel
+
+Import the existing GitHub repository into one Vercel project. Select `main` as the production branch and use these settings.
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | Repository root (`.`) |
+| Framework Preset | FastAPI |
+| Build Command | `npm ci --prefix frontend && VITE_API_BASE_URL=/ npm run build --prefix frontend` (from `vercel.json`) |
+| Install Command | Framework default |
+| Output Directory | Framework default. Leave the override off. |
+| Environment variables | None. The build command sets `VITE_API_BASE_URL=/`. |
+
+Vite writes to `frontend/dist`. Leave the Vercel output override off so its FastAPI builder can deploy the Python function and handle the existing static mount. The root `app.py` exports the existing application, `.python-version` selects Python 3.13, and `vercel.json` explicitly includes `data/jobs.json` in the function.
+
+After Vercel reports a deployment, open its assigned URL. Check the homepage, `/jobs`, `/jobs?city=Pune&q=analyst`, `/docs`, and `/openapi.json`. In the browser's Network tab, confirm the homepage requests `/jobs` on the same origin. [FastAPI on Vercel](https://vercel.com/docs/frameworks/backend/fastapi)
