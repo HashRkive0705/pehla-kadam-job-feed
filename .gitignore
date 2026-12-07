@@ -1,0 +1,13 @@
+.venv/
+.deps/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+
+node_modules/
+frontend/dist/
+frontend/.env.*
+!frontend/.env.example
